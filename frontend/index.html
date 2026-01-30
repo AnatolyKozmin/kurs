@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Национальный архив</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo" onclick="router.navigate('/')">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <path d="M8 7h8M8 11h8M8 15h5"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">Национальный архив</span>
+            <span class="logo-subtitle">Информационно-справочная система</span>
+          </div>
+        </div>
+        
+        <nav class="nav" id="mainNav">
+          <a href="#" onclick="router.navigate('/'); return false;" class="nav-link active">Главная</a>
+          <a href="#" onclick="router.navigate('/catalog'); return false;" class="nav-link">Каталог</a>
+          <a href="#" onclick="router.navigate('/search'); return false;" class="nav-link">Поиск</a>
+        </nav>
+        
+        <div class="header-actions" id="headerActions">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Войти</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Регистрация</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+      <!-- Content will be loaded dynamically -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Национальный архив</h4>
+          <p>Информационно-справочная система для работы с архивными документами</p>
+        </div>
+        <div class="footer-section">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="#" onclick="router.navigate('/'); return false;">Главная</a></li>
+            <li><a href="#" onclick="router.navigate('/catalog'); return false;">Каталог фондов</a></li>
+            <li><a href="#" onclick="router.navigate('/search'); return false;">Поиск документов</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Контакты</h4>
+          <p>Email: info@archive.gov</p>
+          <p>Телефон: +7 (495) 123-45-67</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Национальный архив. Все права защищены.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-overlay" onclick="closeModal('loginModal')"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2>Вход в систему</h2>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="Введите email">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Пароль</label>
+          <input type="password" id="loginPassword" required placeholder="Введите пароль">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+      </form>
+      <p class="modal-footer-text">
+        Нет аккаунта? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal');">Зарегистрироваться</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-overlay" onclick="closeModal('registerModal')"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <h2>Регистрация</h2>
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="registerName">ФИО</label>
+          <input type="text" id="registerName" required placeholder="Введите ФИО">
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" required placeholder="Введите email">
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Пароль</label>
+          <input type="password" id="registerPassword" required minlength="6" placeholder="Минимум 6 символов">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+      </form>
+      <p class="modal-footer-text">
+        Уже есть аккаунт? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal');">Войти</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Request Modal -->
+  <div class="modal" id="requestModal">
+    <div class="modal-overlay" onclick="closeModal('requestModal')"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('requestModal')">&times;</button>
+      <h2>Заявка на просмотр документа</h2>
+      <form id="requestForm" onsubmit="handleRequest(event)">
+        <input type="hidden" id="requestDocumentId">
+        <div class="form-group">
+          <label for="requestPurpose">Цель запроса</label>
+          <textarea id="requestPurpose" rows="3" required placeholder="Укажите цель запроса документа"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="requestDate">Желаемая дата посещения</label>
+          <input type="date" id="requestDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+  <script type="module" src="/js/router.js"></script>
+  <script type="module" src="/js/pages.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
